@@ -6,7 +6,7 @@ import consulo.gameFramework.meta.MetadataService;
 import consulo.logging.Logger;
 import consulo.project.Project;
 import consulo.project.ProjectLocator;
-import consulo.util.lang.function.ThrowableConsumer;
+import consulo.util.lang.function.ThrowingConsumer;
 import consulo.virtualFileSystem.LocalFileOperationsHandler;
 import consulo.virtualFileSystem.VirtualFile;
 import jakarta.annotation.Nullable;
@@ -63,7 +63,7 @@ public class MetadataLocalFileOperationsHandler implements LocalFileOperationsHa
     }
 
     @Override
-    public void afterDone(ThrowableConsumer<LocalFileOperationsHandler, IOException> invoker) {
+    public void afterDone(ThrowingConsumer<LocalFileOperationsHandler, IOException> invoker) {
     }
 
     private boolean doActionOnMetaFile(VirtualFile parentFile, FsExecutor consumer) {
